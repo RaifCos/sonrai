@@ -1,7 +1,7 @@
 import time
 import httpx
 
-from .errors import APIError
+from .errors import APIError, APIRateLimitError, UnexpectedResponseError
 
 USER_AGENT = "sonrai/0.1 (+https://github.com/RaifCos/sonrai)"
 
@@ -19,7 +19,7 @@ class BaseClient:
         )
 
     def get(self, path, params=None) -> httpx.Response:
-        for attempt in range(self.retries):
+        for attempt in range(self.retries + 1):
             last_attempt = attempt == self.retries
 
             try:
@@ -32,7 +32,7 @@ class BaseClient:
 
             if r.status_code == 429:
                 if last_attempt:
-                    raise APIError("Rate Limit hit", status_code=429, url=str(r.url))
+                    raise APIRateLimitError("Rate Limit hit", status_code=429, url=str(r.url))
                 time.sleep(5)
                 continue
 
@@ -51,7 +51,7 @@ class BaseClient:
         try:
             return r.json()
         except ValueError as e:
-            raise APIError("Failed to fetch JSON") from e
+            raise UnexpectedResponseError("Failed to fetch JSON") from e
 
     def close(self):
         self._http.close()
