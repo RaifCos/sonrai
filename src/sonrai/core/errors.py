@@ -1,7 +1,7 @@
-class sonraiError(Exception):
+class SonraiError(Exception):
     """Base package error."""
 
-class APIError(sonraiError):
+class APIError(SonraiError):
     """The chosen API returned an error or was unreachable"""
     def __init__(self, message, status_code=None, url=None):
         self.status_code = status_code
