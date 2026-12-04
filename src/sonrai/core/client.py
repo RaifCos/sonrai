@@ -12,7 +12,7 @@ class BaseClient:
         self.retries = retries
         self.cache = cache
         self._http = httpx.Client(
-            base_url=base_url,
+            base_url=base_url or self.base_url,
             timeout=timeout,
             headers={"User-Agent": USER_AGENT},
             follow_redirects=True,
