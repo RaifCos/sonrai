@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "sonrai"
 version = "0.0.1"
 requires-python = ">=3.10"
-dependencies = ["httpx", "platformdirs"]
+dependencies = ["httpx", "platformdirs", "pandas"]
 
 [project.optional-dependencies]
 dev = ["pytest", "respx"]
