@@ -11,8 +11,13 @@ def search(text):
         else:
             return res
 
-# Display data from a given CSO Tabe Code
+# Retrieve data from a given CSO Tabe Code and format as a table
 def table(code, *, as_dataframe=True, language="en"):
     with ClientCSO() as c:
         rows = c.table(code, language)
     return to_dataframe(rows) if as_dataframe else rows
+
+# Return all Table Codes and corresponding labels
+def collection():
+    with ClientCSO() as c:
+        return c.collection()
