@@ -3,9 +3,9 @@ import httpx
 
 from .errors import APIError, APIRateLimitError, UnexpectedResponseError
 
-USER_AGENT = "sonrai/0.1 (+https://github.com/RaifCos/sonrai)"
+USER_AGENT = "sonrai/0.0.1 (+https://github.com/RaifCos/sonrai)"
 
-class BaseClient:
+class Client:
     base_url = ""
 
     def __init__(self, *, base_url=None, timeout=20.0, retries=3, cache=None):
