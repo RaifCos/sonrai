@@ -18,7 +18,7 @@ class Client:
             follow_redirects=True,
         )
 
-    def get(self, path, params=None) -> httpx.Response:
+    def api_request(self, path, params=None) -> httpx.Response:
         for attempt in range(self.retries + 1):
             last_attempt = attempt == self.retries
 
@@ -46,8 +46,8 @@ class Client:
             return r
         raise APIError("Max Retries hit", url=path)
 
-    def get_json(self, path, params=None):
-        r = self.get(path, params)
+    def get_data(self, path, params=None):
+        r = self.api_request(path, params)
         try:
             return r.json()
         except ValueError as e:

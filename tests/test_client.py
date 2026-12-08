@@ -10,7 +10,7 @@ def no_sleep(monkeypatch):
 def test_retries_then_succeeds():
     route = respx.get("https://example.test/x").mock(side_effect=[httpx.Response(503), httpx.Response(200, json={"ok": True}), ])
     c = Client(base_url="https://example.test")
-    assert c.get_json("/x") == {"ok": True}
+    assert c.get_data("/x") == {"ok": True}
     assert route.call_count == 2
 
 @respx.mock
@@ -30,11 +30,11 @@ def test_rate_limit_exhausted():
 def test_non_json_raises_api_changed():
     respx.get("https://example.test/x").mock(return_value=httpx.Response(200, text="<html>"))
     with pytest.raises(UnexpectedResponseError):
-        Client(base_url="https://example.test").get_json("/x")
+        Client(base_url="https://example.test").get_data("/x")
 
 @respx.mock
 def test_transport_error_then_success():
     respx.get("https://example.test/x").mock(side_effect=[
         httpx.ConnectTimeout("boom"), httpx.Response(200, json={"ok": True}),
     ])
-    assert Client(base_url="https://example.test").get_json("/x") == {"ok": True}
+    assert Client(base_url="https://example.test").get_data("/x") == {"ok": True}
