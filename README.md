@@ -1,2 +1,9 @@
 # sonrai
-Open source project to consolidate various Irish databases, datasets, and APIs into a single package. 
+
+sonrai (from the irish word Sonraí) is an open source Python package that allows programmers and developers to easily access and retrieve data from various, publically available, Irish datasets. 
+
+## Setup
+TBA - first version to be published!
+
+## Usage
+TBA - Need to decide on a set foundation for all databases 
