@@ -20,5 +20,5 @@ code = matches[0]["code"]
 
 # Use CSO Table Code to retrieve data
 df = cso.retrieve_table(code)
-print(df.head
+print(df.head)
 ```
